@@ -78,14 +78,14 @@ window.forestReady=async()=>{
  goal=100
 }
 async function load(){
- const res=await fetch('./rainwood-427a2213de.js')
+ const res=await fetch('./rainwood-b93f49bb19.js')
  if(!res.ok)throw Error('Scene '+res.status)
  const parts=[],reader=res.body.getReader()
  let bytes=0
  while(true){
  const {value,done}=await reader.read()
  if(done)break
- parts.push(value);bytes+=value.byteLength;goal=Math.min(90,90*bytes/777684)
+ parts.push(value);bytes+=value.byteLength;goal=Math.min(90,90*bytes/1032800)
  }
  const src=URL.createObjectURL(new Blob(parts,{type:'text/javascript'}))
  const el=document.createElement('script');el.src=src;el.onerror=fail
